@@ -341,9 +341,7 @@ uart0_async_send:
 
 ; Interrupt-driven UART0 transmission
 fill_uart0_tx_fifo:
-			push bc
-			push de
-			push hl
+			pop bc		; discard `call` return address. we will reti.l
 
 			ld bc,16
 			ld hl,(uart0_tx_data_count)

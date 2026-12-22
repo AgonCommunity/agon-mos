@@ -60,21 +60,16 @@ _vblank_handler:	DI
 			
 ; AGON UART0 Interrupt Handler
 ;
+; Note that this handler (with the exception of immediates)
+; has to remain byte-for-byte identical to MOS 2.x/3.0 ISR.
+; This is because AgDev vdp_key_init fingerprints the ISR code.
+; You will know you've broken it if `playmod` won't run.
 _uart0_handler:		DI
 			PUSH		AF
-			; examine interrupt identification register to see if it's
-			; a fifo-empty interrupt
-			in0 a,(UART0_IIR)
-			and 0xe
-			cp 2
-			; Is a fifo-empty interrupt
-			jp z,fill_uart0_tx_fifo
-
-			; Receive-data-ready interrupt
 			PUSH		BC
 			PUSH		DE
 			PUSH		HL
-			CALL		UART0_serial_RX
+			CALL		UART0_serial_RX_hackwrapper
 			LD		C, A		
 			LD		HL, _vdp_protocol_data
 			CALL		vdp_protocol
@@ -84,6 +79,19 @@ _uart0_handler:		DI
 			POP		AF
 			EI
 			RETI.L	
+
+; Identify if it's a TX interrupt before continuing to RX
+; logic. This is part of the icky AgDev compatibility mentioned above
+UART0_serial_RX_hackwrapper:
+			; examine interrupt identification register to see if it's
+			; a fifo-empty interrupt
+			in0 a,(UART0_IIR)
+			and 0xe
+			cp 2
+			; Is a fifo-empty interrupt
+			jp z,fill_uart0_tx_fifo
+			jp UART0_serial_RX
+
 
 ; AGON I2C Interrupt handler
 ;

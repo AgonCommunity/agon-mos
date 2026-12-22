@@ -2201,6 +2201,7 @@ ffs_api_getcwd:		LD	A, MB		; A: MB
 ;
 ; NB in MOS 3 we will ignore all arguments, and just call mos_mount
 ffs_api_mount:		CALL	_mos_mount	; Call the mount function in MOS
+			LD	A, L		; FRESULT
 			RET
 
 ffs_api_mkfs:		; Not supported in our FatFS configuration
