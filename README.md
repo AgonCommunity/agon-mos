@@ -1,13 +1,14 @@
-# Agon Platform MOS
+# Agon Community MOS
 
-Agon Platform MOS is an eZ80 firmware for the Agon Light / Agon Light 2 / Console 8
-computers. It is descended from Quark MOS by Dean Belfield and Console8 MOS.
+Agon Community MOS is an eZ80 firmware for the Agon Light / Agon Light 2 /
+Console 8 computers. It is descended from Quark MOS by Dean Belfield, Console8
+MOS and Platform MOS.
 
 This firmware is intended for use on any Agon Light compatible computer,
 including the Agon Console8.
 
 MOS binaries can be flashed onto the Agon EZ80 using 
-[Agon Flash](https://github.com/AgonPlatform/agon-flash).
+[Agon Flash](https://github.com/AgonCommunity/agon-flash).
 
 ### What is the Agon
 
@@ -47,7 +48,7 @@ You can download the ZDS II tools for free via the following link. The software 
 
 - [Zilog ZDS II Tools version 5.3.5](https://zilog.com/index.php?option=com_zcm&task=view&soft_id=54&Itemid=74)
 
-ZDS II is a Windows application.  Development of Agon Platform MOS releases has been conducted on a MacBook Pro with an M1Max CPU running Windows 10 for ARM in a Parallels VM.  Other developers have used differing combinations of Windows, Linux and OSX, using VMs or Wine to run the ZDS II tools.
+ZDS II is a Windows application.  Development of Agon Community MOS releases has been conducted on a MacBook Pro with an M1Max CPU running Windows 10 for ARM in a Parallels VM.  Other developers have used differing combinations of Windows, Linux and OSX, using VMs or Wine to run the ZDS II tools.
 
 #### Creating a .bin file
 
@@ -69,15 +70,15 @@ Unless you are using the ZDS II tools to program the eZ80 directly, it is recomm
 
 #### Flashing your Agon Light or Agon Console8
 
-The MOS can also be flashed on your device using the [agon-flash Agon MOS firmware upgrade utility](https://github.com/AgonPlatform/agon-flash).  This is a command line utility that runs on the Agon itself, and can flash MOS to the eZ80 from a file stored on your SD card.
+The MOS can also be flashed on your device using the [agon-flash Agon MOS firmware upgrade utility](https://github.com/AgonCommunity/agon-flash).  This is a command line utility that runs on the Agon itself, and can flash MOS to the eZ80 from a file stored on your SD card.
 
-In case of emergency, such as flashing an experimental build of MOS you have built that does not work, there is an [Agon recovery utility](https://github.com/AgonPlatform/agon-recovery) that can be used to revert the Agon back to a known working version of the MOS.
+In case of emergency, such as flashing an experimental build of MOS you have built that does not work, there is an [Agon recovery utility](https://github.com/AgonCommunity/agon-recovery) that can be used to revert the Agon back to a known working version of the MOS.
 
 It is recommended when using the agon-flash utility that you use a filename other than `MOS.bin` for your new experimental MOS version, and keep a known working version of the `MOS.bin` file in the root of your SD card.
 
 ### Documentation
 
-The Agon Platform documentation can be found on the [Community Documentation](https://agonplatform.github.io/agon-docs/) site.  This site provides extensive documentation about the Agon Platform firmware, covering both Quark and Console8 firmware releases.
+The Agon Community documentation can be found on the [Community Documentation](https://agoncommunity.github.io/agon-docs/) site.  This site provides extensive documentation about the Agon Community firmware, covering both Quark and Console8 firmware releases.
 
 ### Community
 
