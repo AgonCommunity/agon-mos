@@ -63,9 +63,6 @@ void malloc_grind(bool verbose) {
 			items[idx].num = num;
 			if (items[idx].ptr) {
 				malloc_grind_fill(&items[idx]);
-				printf("+");
-			} else {
-				printf("x");
 			}
 		} else {
 			if (!malloc_grind_validate(&items[idx])) {
@@ -74,7 +71,6 @@ void malloc_grind(bool verbose) {
 			}
 			umm_free(items[idx].ptr);
 			items[idx].ptr = 0;
-			printf("-");
 		}
 	}
 cleanup:
@@ -85,11 +81,8 @@ cleanup:
 		}
 	}
 	umm_free(items);
-	if (status) {
-		printf("\r\nmalloc grind test passed!\r\n");
-	} else {
-		printf("\r\nmalloc grind test FAILED!\r\n");
-	}
+
+	printf("malloc_grind tests: %s\r\n", status ? "PASSED" : "FAILED");
 }
 
 bool expectEq(char * check, int actual, int expected) {
@@ -142,8 +135,6 @@ void path_tests(bool verbose) {
 	bool passed = true;
 
 	showAllAsserts = verbose;
-
-	printf("Running path tests...\r\n");
 
 	// create a test folder, and test files
 	fr = f_mkdir("/path-tests-tmp");
@@ -539,9 +530,7 @@ void path_tests(bool verbose) {
 
 	passed = expectEq("f_unlink on test directory returns FR_OK", f_unlink("/path-tests-tmp"), FR_OK) && passed;
 
-	if (passed) {
-		printf("\n\rAll tests passed!\r\n");
-	}
+	printf("path_tests: %s\r\n", passed ? "PASSED" : "FAILED");
 
 	// Remove our test path sysvar
 	mos_cmdUNSET("Path-Tests$Path");
@@ -635,6 +624,76 @@ void string_tests(bool verbose) {
 
 	umm_free(source);
 	umm_free(dest);
+}
+
+static bool sysvar_test_set(char * name, char * value) {
+	char * actualName = NULL;
+	BYTE type = MOS_VAR_STRING;
+	bool passed = true;
+
+	passed = expectEq("setVarVal returns FR_OK", setVarVal(name, value, &actualName, &type), FR_OK) && passed;
+	passed = expectStrEq("  setVarVal actual name", actualName ? actualName : "", name) && passed;
+	passed = expectEq("  setVarVal actual type", type, MOS_VAR_STRING) && passed;
+	return passed;
+}
+
+static bool sysvar_test_read(char * name, char * expected) {
+	char buffer[16];
+	char * actualName = NULL;
+	int length = sizeof(buffer) - 1;
+	BYTE type = 0;
+	bool passed = true;
+
+	memset(buffer, 0, sizeof(buffer));
+	passed = expectEq("readVarVal returns FR_OK", readVarVal(name, buffer, &actualName, &length, &type), FR_OK) && passed;
+	passed = expectStrEq("  readVarVal actual name", actualName ? actualName : "", name) && passed;
+	passed = expectStrEq("  readVarVal value", buffer, expected) && passed;
+	passed = expectEq("  readVarVal length", length, strlen(expected)) && passed;
+	passed = expectEq("  readVarVal type", type, MOS_VAR_STRING) && passed;
+	return passed;
+}
+
+static bool sysvar_test_read_missing(char * name) {
+	char * actualName = NULL;
+	int length = 0;
+	BYTE type = 0;
+
+	return expectEq("readVarVal on missing variable returns FR_INVALID_NAME", readVarVal(name, NULL, &actualName, &length, &type), FR_INVALID_NAME);
+}
+
+static bool sysvar_test_delete(char * name) {
+	char * actualName = NULL;
+	BYTE type = 255;
+
+	return expectEq("setVarVal (delete) returns FR_OK", setVarVal(name, NULL, &actualName, &type), FR_OK);
+}
+
+void sysvar_tests(bool verbose)
+{
+	bool passed = true;
+
+	showAllAsserts = verbose;
+
+	passed = sysvar_test_set("Alpha", "One") && passed;
+	passed = sysvar_test_set("Gamma", "Three") && passed;
+	passed = sysvar_test_set("Beta", "Two") && passed;
+
+	passed = sysvar_test_read("Alpha", "One") && passed;
+	passed = sysvar_test_read("Beta", "Two") && passed;
+	passed = sysvar_test_read("Gamma", "Three") && passed;
+
+	passed = sysvar_test_set("Beta", "Changed") && passed;
+	passed = sysvar_test_read("Alpha", "One") && passed;
+	passed = sysvar_test_read("Beta", "Changed") && passed;
+	passed = sysvar_test_read("Gamma", "Three") && passed;
+	passed = sysvar_test_read_missing("Delta") && passed;
+
+	passed = sysvar_test_delete("Alpha") && passed;
+	passed = sysvar_test_delete("Beta") && passed;
+	passed = sysvar_test_delete("Gamma") && passed;
+	passed = sysvar_test_read_missing("Beta") && passed;
+
+	printf("sysvar tests: %s\r\n", passed ? "PASSED" : "FAILED");
 }
 
 #endif /* DEBUG */

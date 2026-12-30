@@ -1864,16 +1864,21 @@ int mos_cmdTEST(char *ptr) {
 			ran = true;
 			string_tests(verbose);
 		}
+		if (strcasecmp(testName, "sysvar") == 0) {
+			ran = true;
+			sysvar_tests(verbose);
+		}
 		if (strcasecmp(testName, "all") == 0) {
 			ran = true;
 			malloc_grind(verbose);
 			path_tests(verbose);
+			sysvar_tests(verbose);
 			break;
 		}
 	}
 	if (!ran) {
 		printf("No tests run.\n\r");
-		printf("Available tests are 'mem' and 'path', or 'all' to run all.\r\n");
+		printf("Available tests are 'mem', 'path', 'sysvar' or 'all' to run all.\r\n");
 		printf("Run with 'verbose' or '-v' to get more detailed output.\r\n");
 	}
 	return FR_OK;

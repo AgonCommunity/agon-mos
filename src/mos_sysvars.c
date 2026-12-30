@@ -231,7 +231,7 @@ int setVarVal(char * name, void * value, char ** actualName, BYTE * type) {
 		*type = MOS_VAR_STRING;
 	}
 
-	if (result == -1) {
+	if (result != 0) {
 		// Variable wasn't found, so we need to create it
 		t_mosSystemVariable * newVar = createSystemVariable(name, *type, value);
 		if (newVar == NULL) {
@@ -270,7 +270,7 @@ int readVarVal(char * namePattern, void * value, char ** actualName, int * lengt
 	}
 	result = getSystemVariable(namePattern, &var);
 
-	if (result == -1) {
+	if (result != 0) {
 		return FR_INVALID_NAME;
 	}
 
